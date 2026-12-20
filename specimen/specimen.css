@@ -239,3 +239,6 @@
 .spec-palette__chips { display: flex; gap: var(--space-1); }
 .spec-palette__chips i { flex: 1; height: var(--space-2); }
 .spec-density { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); align-items: start; }
+
+/* The bottom nav, shown in place. */
+.spec-example .bottom-nav { position: static; padding: 0; border-bottom: var(--hairline) solid var(--panel-border); }

@@ -33,16 +33,17 @@ css/
     badge.css  button.css  chart.css  figure.css  footer.css  header.css
     index-list.css  knockout.css  meta-list.css  notice.css  panel.css
     quote.css  section-head.css  stat.css  tag.css  video.css
-    side-nav.css  breadcrumbs.css  tabs.css                             navigation
+    side-nav.css  breadcrumbs.css  tabs.css  bottom-nav.css             navigation
     accordion.css  dropdown.css                                         disclosure
     search.css  datepicker.css                                          inputs
     progress.css  empty-state.css  status.css  spinner.css  skeleton.css  feedback
+    checklist.css                                                       steps to tick off
     tooltip.css  icon.css                                               hints and icons
     table.css  code.css  chat.css                                       data, code, chat
     field.css  input.css  choice.css  tag-input.css  dropzone.css      forms
     password.css
     fab.css  sheet.css                                                 posting flow
-    lightbox.css  filter.css                                           photos and filtering
+    lightbox.css  filter.css  zoom.css                                 photos and filtering
 js/
   jewel.js              core: Jewel.theme + component registry
   components/
@@ -53,6 +54,7 @@ js/
     tag-input.js  dropzone.js  sheet.js  post-form.js
     side-nav.js  tabs.js  accordion.js  dropdown.js  search.js
     datepicker.js  code.js  chat.js  table.js  tooltip.js  password.js
+    checklist.js  zoom.js
 index.html              the specimen's home page
 foundations/ components/ patterns/   one specimen page each
 specimen/               specimen-only CSS and JS (nav, code under examples); not part of the system
@@ -142,6 +144,36 @@ A small uppercase label on its own glass pill, for a status ("Private", "Publish
 - The parent must be positioned (`.figure__media` is). Badges ignore taps, so the photo or link underneath still works.
 - Hide a count with `aria-hidden="true"` if it repeats a label. Wrap a status that changes while the page is open in `role="status"`.
 
+### Bottom nav
+
+An app's three to five main destinations, in a glass bar fixed to the bottom edge of a phone. CSS only.
+
+```html
+<body class="has-bottom-nav">
+  …
+  <nav class="bottom-nav" aria-label="Primary">
+    <a class="bottom-nav__item" href="/" aria-current="page">
+      <svg class="icon icon--md" aria-hidden="true"><use href="media/icons.svg#home"></use></svg>
+      <span class="bottom-nav__label">Home</span>
+    </a>
+    <a class="bottom-nav__item" href="/search/">
+      <svg class="icon icon--md" aria-hidden="true"><use href="media/icons.svg#search"></use></svg>
+      <span class="bottom-nav__label">Search</span>
+    </a>
+    <a class="bottom-nav__item" href="/saved/">
+      <svg class="icon icon--md" aria-hidden="true"><use href="media/icons.svg#bookmark"></use></svg>
+      <span class="bottom-nav__label">Saved</span>
+    </a>
+  </nav>
+</body>
+```
+
+- Items share the width equally and are 56px tall (`--bottom-nav-h`). Keep each label to one short word; a longer one is cut off with an ellipsis. The icon is optional, the label isn't.
+- The open destination gets `aria-current="page"`: the selected fill and a 2px accent rule along its top edge, as on the selected tab. A view switcher inside one page can use `<button class="bottom-nav__item">` with `aria-current="true"`. `aria-disabled="true"` switches an item off.
+- `.has-bottom-nav` on `<body>` keeps the end of the page clear of the bar and lifts a `.fab` above it.
+- `.bottom-nav--phone` hides the bar from `--bp-md` (48rem) up, where the [header](#header) shows its links. On screens wider than `--bottom-nav-max-w` (40rem) the bar sits centered, with a hairline down each side.
+- It pads itself for the iPhone home indicator (needs `viewport-fit=cover`).
+
 ### Breadcrumbs
 
 Where this page sits. The last crumb is the current page, not a link.
@@ -192,6 +224,51 @@ chat.addEventListener('jewel:chatsend', (e) => {
 - `data-chat-demo` answers with a canned reply, for showing the shell on its own.
 - `.chat--floating` fixes it in the bottom-right corner (full screen on phones). It also fits in a `.sheet`.
 - API: `el.jewelChat.add('user' | 'bot', text)`, `.typing(true)`, `.clear()`.
+
+### Checklist
+
+Steps you tick off as you go. Each step is a real checkbox ([`.choice`](#forms)) with its detail underneath, and the count is a [progress](#progress) bar.
+
+```html
+<div class="checklist" data-component="checklist">
+  <div class="checklist__bar">
+    <div class="progress progress--accent">
+      <div class="progress__meta">
+        <label class="progress__label" for="setup-progress">Put the site live</label>
+        <span class="progress__value">1 / 3</span>
+      </div>
+      <progress class="progress__bar" id="setup-progress" max="3" value="1"></progress>
+    </div>
+    <button class="btn btn--ghost" type="button" data-checklist-next>Next step</button>
+    <button class="btn btn--text toggle" type="button" data-checklist-show-done aria-pressed="false">Show done</button>
+  </div>
+  <ol class="checklist__list">
+    <li class="checklist__step">
+      <label class="choice checklist__head">
+        <input type="checkbox" value="domain" checked>
+        <span class="checklist__n">01</span>
+        <span class="checklist__title">Point your domain at the site</span>
+      </label>
+      <div class="checklist__body"><p>Add the two records your host gives you.</p></div>
+    </li>
+    <li class="checklist__step">
+      <label class="choice checklist__head">
+        <input type="checkbox" value="https">
+        <span class="checklist__n">02</span>
+        <span class="checklist__title">Turn on HTTPS</span>
+      </label>
+      <div class="checklist__body"><p>Ask your host for a certificate.</p></div>
+    </li>
+  </ol>
+</div>
+```
+
+- **CSS does the states,** from the checkboxes themselves. A done step's title goes quiet and its `.checklist__body` folds away. In an `<ol>`, the first step not yet done carries a 2px accent edge. Use a `<ul>` when the order doesn't matter: no step is marked as current.
+- `.checklist--open` keeps done steps open. `.checklist__bar`, `.checklist__n` and `.checklist__body` are optional.
+- **`checklist.js` is optional.** It sets `max` and `value` on the bar and writes "2 / 5" in `.progress__value`. At the end the bar turns to the success tone and the text reads "Complete", or the text in `data-checklist-complete`.
+- `[data-checklist-next]` scrolls to the first step not yet done and focuses its checkbox. `[data-checklist-show-done]` is a toggle whose `aria-pressed` unfolds the done steps. The script hides each button when it has nothing to do.
+- `data-checklist-save="key"` on `.checklist` remembers the ticks in the browser (`localStorage`). Give each checkbox a `value`, so the right steps stay ticked after an edit to the list.
+- Event: `jewel:checklistchange` on `.checklist`, with `detail` `{ done, total, complete, input, step }`. API: `el.jewelChecklist.refresh()`, `.next()`, `.reset()`, `.done` and `.total`.
 
 ### Code snippet
 
@@ -622,6 +699,39 @@ A figure whose media is a muted, looping clip with a play/pause control. Script:
 
 It plays while on screen, pauses when scrolled away, and never autoplays with reduced motion.
 
+### Zoom
+
+A stage for one image or inline SVG that people need to read up close: a map, a floor plan, a diagram. The [lightbox](#photos-and-filtering) shows photos whole; this one zooms.
+
+```html
+<div class="zoom" data-component="zoom">
+  <div class="zoom__stage" tabindex="0" role="group"
+       aria-label="Floor plan. Arrow keys move it; plus and minus zoom.">
+    <div class="zoom__canvas">
+      <img src="plan.webp" alt="Ground floor: hall, kitchen and two studios">
+    </div>
+  </div>
+  <div class="zoom__bar">
+    <button class="btn btn--ghost btn--icon" type="button" data-zoom="out" aria-label="Zoom out">
+      <svg class="icon" aria-hidden="true"><use href="media/icons.svg#zoom-out"></use></svg>
+    </button>
+    <button class="btn btn--ghost btn--icon" type="button" data-zoom="in" aria-label="Zoom in">
+      <svg class="icon" aria-hidden="true"><use href="media/icons.svg#zoom-in"></use></svg>
+    </button>
+    <button class="btn btn--ghost" type="button" data-zoom="fit">Fit</button>
+    <span class="zoom__level label">100%</span>
+  </div>
+</div>
+```
+
+- The canvas holds one `<img>`, or one inline `<svg>` with a `viewBox`. It opens fitted to the stage (100%) and zooms up to 8 times that; `data-zoom-max` changes the limit. Nothing inside the canvas can be clicked, because the stage takes the pointer.
+- **Pointer:** drag moves the picture once it's zoomed in, two fingers pinch, and a double tap or double click zooms in on that spot. **Wheel:** zooms with Ctrl or Cmd held (also what a trackpad pinch sends), so the page still scrolls past the stage. **Keyboard,** with the stage focused: + and − zoom, 0 fits, and the arrow keys move the picture while it's zoomed in.
+- While the picture is fitted, one finger and the arrow keys still scroll the page. Once it's zoomed in, the stage takes every drag.
+- The buttons are optional. The script sets `aria-disabled` on the ones that can't do anything and writes the level in `.zoom__level`.
+- **Shape:** the stage is 3 / 2; set `--zoom-ratio` for another. **`.zoom--fill`** fills its parent's height instead. Put one in a [sheet](#forms)'s `.sheet__body` and the sheet opens at full height with the stage edge to edge and the buttons at the bottom. A plain scroll zooms there.
+- It refits when the stage changes size and when its image loads. State: `data-state="fit"` or `"zoomed"` on `.zoom`. Event: `jewel:zoomchange`, with `detail` `{ level }`. API: `el.jewelZoom.fit()`, `.zoom(factor)`, `.level`, and `.refresh()` after you swap the picture.
+- Without the script the picture is shown whole, fitted to the stage.
+
 ## Forms
 
 Style: **hairline box**. Each field is a 1px box with square corners in `--field-border` and a faint `--field-fill`. On focus the box turns accent and doubles to 2px; errors do the same in `--field-error`. Labels are small uppercase text above the field. Load `js/components/form.js` before the other form scripts.
@@ -771,6 +881,6 @@ Jewel works as a full-screen home-screen app that draws under the status bar:
 
 - `--sticky-offset` adds `env(safe-area-inset-top)`, so the header sits below the status bar and `.jewel-cap` fills the status bar with the gradient.
 - `.page` keeps clear of the notch in landscape, and the lightbox pads all four sides for the status bar, notch and home indicator.
-- `.fab` and `.sheet` already respect the safe areas, and the sheet shrinks above the on-screen keyboard.
+- `.fab`, `.sheet` and `.bottom-nav` already respect the safe areas, and the sheet shrinks above the on-screen keyboard.
 
 Without `viewport-fit=cover`, the insets are 0 and nothing changes.

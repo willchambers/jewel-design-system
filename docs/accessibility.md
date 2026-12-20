@@ -38,6 +38,8 @@ What Jewel does for you, what's left to you, and every contrast measurement behi
 | Tag input | Enter or comma adds a tag; Backspace in an empty box removes the last one. | Each change is announced ("Added Dayton, 3 of 10"). Each tag has a "Remove" button. |
 | Drop zone | The file input is focusable; Enter opens the picker. | Errors are attached to the input and read with it. |
 | Lightbox | Arrow keys move between photos; Esc closes. | Focus returns to the photo that opened it. |
+| Zoom | Tab to the stage; + and − zoom, 0 fits, arrow keys move the picture while it's zoomed in. The buttons do the same. | The picture keeps its `alt` text or `aria-label`. Buttons at their limit are `aria-disabled`, not removed. |
+| Checklist | Each step is a native checkbox: Tab reaches it, Space ticks it. "Next step" moves focus to the first step not yet done. | The count is a native `<progress>` with a label and `aria-valuetext` ("2 of 5"). "Show done" is a button with `aria-pressed`. |
 | Filter | Tag buttons are ordinary buttons with `aria-pressed`. | A live region announces "Showing 2 of 3 projects". |
 | Form | Validation runs when you leave a field and on submit; focus moves to the first problem. | Errors are linked to their fields with `aria-describedby` and `aria-invalid`. |
 

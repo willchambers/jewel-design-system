@@ -18,10 +18,12 @@
 /* ---- Components (alphabetical; order doesn't matter within the layer) --- */
 @import url("components/accordion.css") layer(components);
 @import url("components/badge.css") layer(components);
+@import url("components/bottom-nav.css") layer(components);
 @import url("components/breadcrumbs.css") layer(components);
 @import url("components/button.css") layer(components);
 @import url("components/chart.css") layer(components);
 @import url("components/chat.css") layer(components);
+@import url("components/checklist.css") layer(components);
 @import url("components/choice.css") layer(components);
 @import url("components/code.css") layer(components);
 @import url("components/datepicker.css") layer(components);
@@ -59,5 +61,6 @@
 @import url("components/tag-input.css") layer(components);
 @import url("components/tooltip.css") layer(components);
 @import url("components/video.css") layer(components);
+@import url("components/zoom.css") layer(components);
 
 @import url("utilities.css") layer(utilities);

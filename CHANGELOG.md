@@ -2,6 +2,16 @@
 
 Jewel uses [semantic versions](https://semver.org). Each release is a git tag (`v1.0.0`), so you can pin it by that exact tag name, for example from jsDelivr: `https://cdn.jsdelivr.net/gh/willchambers/jewel-design-system@v1.0.0/css/jewel.css`.
 
+## Unreleased
+
+Three components that a phone-first walkthrough built on top of 1.0 and now hands back.
+
+### Added
+
+- **Bottom nav:** `.bottom-nav`, an app's three to five main destinations in a glass bar fixed to the bottom edge, with `aria-current="page"` for the open one. `.has-bottom-nav` on `<body>` keeps the page and the `.fab` clear of it, and `.bottom-nav--phone` hides it from 48rem up. CSS only.
+- **Checklist:** `.checklist`, steps to tick off on real `.choice` checkboxes. Done steps fold to their title and the current step carries an accent edge, both from CSS. `checklist.js` (optional) keeps the count on a `.progress` bar, runs the "Next step" and "Show done" buttons, and can remember the ticks. Adds the `jewel:checklistchange` event.
+- **Zoom:** `.zoom` and `zoom.js`, a stage for one image or inline SVG that people drag, pinch, scroll and zoom with the keyboard or buttons. `.zoom--fill` fills a sheet. Adds the `jewel:zoomchange` event.
+
 ## 1.0.0 — 2026-10-13
 
 The first tagged release. It fills the gaps found when [kubestoplight](https://github.com/cchamp-msft/kubestoplight/pull/1) moved from IBM Carbon to Jewel.

@@ -38,11 +38,13 @@
       ['components/index', 'All components'],
       ['components/accordion', 'Accordion'],
       ['components/badge', 'Badge'],
+      ['components/bottom-nav', 'Bottom nav'],
       ['components/breadcrumbs', 'Breadcrumbs'],
       ['components/button', 'Button'],
       ['components/chart', 'Chart'],
       ['components/chat', 'Chat'],
       ['components/choice', 'Checkbox, radio and switch'],
+      ['components/checklist', 'Checklist'],
       ['components/code', 'Code snippet'],
       ['components/table', 'Data table'],
       ['components/date-picker', 'Date picker'],
@@ -74,6 +76,7 @@
       ['components/text-field', 'Text field'],
       ['components/tooltip', 'Tooltip'],
       ['components/video', 'Video'],
+      ['components/zoom', 'Zoom'],
     ] },
     { heading: 'Patterns', items: [
       ['patterns/index', 'All patterns'],
@@ -181,7 +184,7 @@
   /* Toggle demos: a button with aria-pressed in an example flips it, unless
      a component (filter, dropdown…) already looks after it. */
   document.addEventListener('click', (e) => {
-    const button = e.target.closest('.spec-example button[aria-pressed]:not([data-filter]):not([data-spec-bg]):not([data-spec-play]):not([data-spec-palette]):not([data-spec-density]):not(.password__toggle)');
+    const button = e.target.closest('.spec-example button[aria-pressed]:not([data-filter]):not([data-spec-bg]):not([data-spec-play]):not([data-spec-palette]):not([data-spec-density]):not([data-checklist-show-done]):not(.password__toggle)');
     if (!button || button.disabled) return;
     button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
   });

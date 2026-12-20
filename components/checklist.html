@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Checklist · Jewel Design System</title>
+  <meta name="description" content="Steps you tick off as you go. A done step folds down to its title, the next one carries an accent edge, and a progress bar keeps the count.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+
+  <link rel="stylesheet" href="../css/jewel.css">
+  <!-- Specimen-only styles: not part of the system. -->
+  <link rel="stylesheet" href="../specimen/specimen.css">
+
+  <script src="../js/jewel.js" defer></script>
+  <script src="../js/components/sheet.js" defer></script>
+  <script src="../js/components/side-nav.js" defer></script>
+  <script src="../js/components/code.js" defer></script>
+  <script src="../js/components/checklist.js" defer></script>
+  <script src="../specimen/specimen.js" defer></script>
+</head>
+<body data-page="components/checklist">
+  <a class="spec-skip" href="#main">Skip to content</a>
+  <div class="jewel-bg" aria-hidden="true"></div>
+  <div class="jewel-cap" aria-hidden="true"></div>
+  <div class="page">
+    <header class="site-header">
+      <div class="panel site-header__inner">
+        <a class="wordmark link-quiet" href="../index.html">Jewel</a>
+        <nav class="nav" aria-label="Primary">
+          <span class="nav__links">
+            <a href="../foundations/index.html">Foundations</a>
+            <a href="../components/index.html" aria-current="page">Components</a>
+            <a href="../patterns/index.html">Patterns</a>
+          </span>
+          <button class="btn btn--ghost btn--icon nav__menu" type="button" data-sheet-open="site-nav" aria-label="Menu" aria-controls="site-nav">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <div class="with-side-nav spec-layout">
+      <!-- The side nav is filled in by specimen/specimen.js from one list. -->
+      <aside class="with-side-nav__aside panel"></aside>
+
+      <main class="panel-stack" id="main" tabindex="-1">
+        <section class="panel panel--pad spec-head">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <ol class="breadcrumbs__list"><li><a href="../index.html">Jewel</a></li><li><a href="../components/index.html">Components</a></li><li><span aria-current="page">Checklist</span></li></ol>
+          </nav>
+          <h1>Checklist</h1>
+          <p class="lede">Steps you tick off as you go. A done step folds down to its title, the next one carries an accent edge, and a progress bar keeps the count.</p>
+          <dl class="spec-files"><div><dt>CSS</dt><dd><code>css/components/checklist.css</code></dd></div><div><dt>JS</dt><dd><code>js/components/checklist.js</code> (optional)</dd></div></dl>
+        </section>
+        <section class="panel panel--pad grid" id="examples">
+          <header class="section-head"><p class="label">01 — Examples</p></header>
+          <div class="span-12 spec-body">
+            <div class="spec-block">
+              <h3>Steps in order</h3>
+              <p>An <code>&lt;ol&gt;</code> of steps, each a real <a href="choice.html">checkbox</a> with its detail underneath. Tick one and it folds to its title; the accent edge moves to the first step that’s still open. The bar above is a <a href="progress.html">progress</a> bar with two buttons. “Next step” scrolls to the open step, and “Show done” unfolds the finished ones.</p>
+              <div class="spec-example">
+                <div class="checklist" data-component="checklist">
+                  <div class="checklist__bar">
+                    <div class="progress progress--accent">
+                      <div class="progress__meta">
+                        <label class="progress__label" for="cl-live-progress">Put the site live</label>
+                        <span class="progress__value">1 / 5</span>
+                      </div>
+                      <progress class="progress__bar" id="cl-live-progress" max="5" value="1"></progress>
+                    </div>
+                    <button class="btn btn--ghost" type="button" data-checklist-next>Next step</button>
+                    <button class="btn btn--text toggle" type="button" data-checklist-show-done aria-pressed="false">Show done</button>
+                  </div>
+                  <ol class="checklist__list">
+                    <li class="checklist__step">
+                      <label class="choice checklist__head">
+                        <input type="checkbox" value="domain" checked>
+                        <span class="checklist__n">01</span>
+                        <span class="checklist__title">Point your domain at the site</span>
+                      </label>
+                      <div class="checklist__body">
+                        <p>Add the two records your host gives you at your domain registrar. They can take an hour to reach everyone.</p>
+                      </div>
+                    </li>
+                    <li class="checklist__step">
+                      <label class="choice checklist__head">
+                        <input type="checkbox" value="https">
+                        <span class="checklist__n">02</span>
+                        <span class="checklist__title">Turn on HTTPS</span>
+                      </label>
+                      <div class="checklist__body">
+                        <p>Ask your host for a certificate, then make every plain address redirect to the secure one.</p>
+                        <div class="notice notice--info">
+                          <div class="notice__body">
+                            <p class="notice__title">Tip</p>
+                            <p class="notice__text">Wait until the domain works before you ask. The certificate check needs it.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </li>
+                    <li class="checklist__step">
+                      <label class="choice checklist__head">
+                        <input type="checkbox" value="not-found">
+                        <span class="checklist__n">03</span>
+                        <span class="checklist__title">Add a page for links that go nowhere</span>
+                      </label>
+                      <div class="checklist__body">
+                        <p>Say what happened in a line, and give a link back to the home page.</p>
+                      </div>
+                    </li>
+                    <li class="checklist__step">
+                      <label class="choice checklist__head">
+                        <input type="checkbox" value="phone">
+                        <span class="checklist__n">04</span>
+                        <span class="checklist__title">Open every page on a phone</span>
+                      </label>
+                      <div class="checklist__body">
+                        <p>Check that nothing scrolls sideways and that every button is easy to press.</p>
+                      </div>
+                    </li>
+                    <li class="checklist__step">
+                      <label class="choice checklist__head">
+                        <input type="checkbox" value="announce">
+                        <span class="checklist__n">05</span>
+                        <span class="checklist__title">Tell people it’s there</span>
+                      </label>
+                    </li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+            <div class="spec-block">
+              <h3>Any order, remembered</h3>
+              <p>Use a <code>&lt;ul&gt;</code> when the order doesn’t matter: no step is marked as the current one. <code>data-checklist-save</code> keeps the ticks in this browser, so they’re still here when you come back to the page. The numbers and the detail are optional.</p>
+              <div class="spec-example">
+                <div class="checklist" data-component="checklist" data-checklist-save="specimen-packing" data-checklist-complete="Packed">
+                  <div class="checklist__bar">
+                    <div class="progress progress--accent">
+                      <div class="progress__meta">
+                        <label class="progress__label" for="cl-pack-progress">Camera bag</label>
+                        <span class="progress__value">0 / 4</span>
+                      </div>
+                      <progress class="progress__bar" id="cl-pack-progress" max="4" value="0"></progress>
+                    </div>
+                  </div>
+                  <ul class="checklist__list">
+                    <li class="checklist__step">
+                      <label class="choice checklist__head">
+                        <input type="checkbox" value="batteries">
+                        <span class="checklist__title">Two charged batteries</span>
+                      </label>
+                    </li>
+                    <li class="checklist__step">
+                      <label class="choice checklist__head">
+                        <input type="checkbox" value="cards">
+                        <span class="checklist__title">Empty memory cards</span>
+                      </label>
+                    </li>
+                    <li class="checklist__step">
+                      <label class="choice checklist__head">
+                        <input type="checkbox" value="cloth">
+                        <span class="checklist__title">Lens cloth</span>
+                      </label>
+                    </li>
+                    <li class="checklist__step">
+                      <label class="choice checklist__head">
+                        <input type="checkbox" value="tripod">
+                        <span class="checklist__title">Tripod plate, on the camera</span>
+                      </label>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="spec-block">
+              <h3>Kept open, without a script</h3>
+              <p><code>.checklist--open</code> keeps the detail of done steps in view, for a record people read back. This one has no <code>data-component</code>: the ticks, the muted titles and the accent edge are all CSS.</p>
+              <div class="spec-example">
+                <div class="checklist checklist--open">
+                  <ol class="checklist__list">
+                    <li class="checklist__step">
+                      <label class="choice checklist__head">
+                        <input type="checkbox" checked>
+                        <span class="checklist__n">01</span>
+                        <span class="checklist__title">Back up the old site</span>
+                      </label>
+                      <div class="checklist__body">
+                        <p>Saved to the shared drive on Tuesday.</p>
+                      </div>
+                    </li>
+                    <li class="checklist__step">
+                      <label class="choice checklist__head">
+                        <input type="checkbox">
+                        <span class="checklist__n">02</span>
+                        <span class="checklist__title">Move the photos across</span>
+                      </label>
+                      <div class="checklist__body">
+                        <p>Keep the file names, so old links still work.</p>
+                      </div>
+                    </li>
+                    <li class="checklist__step">
+                      <label class="choice checklist__head">
+                        <input type="checkbox" disabled>
+                        <span class="checklist__n">03</span>
+                        <span class="checklist__title">Switch the old site off</span>
+                      </label>
+                      <div class="checklist__body">
+                        <p>Not until the new one has been live for a week.</p>
+                      </div>
+                    </li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="panel panel--pad grid" id="behavior">
+          <header class="section-head"><p class="label">02 — Behavior</p></header>
+          <div class="span-12 spec-body">
+            <div class="spec-block">
+              <h3>Script</h3>
+              <p>The script is optional. It adds the count, the two buttons and the memory.</p>
+              <div class="table-wrap">
+                <table class="table table--compact">
+                  <thead><tr><th scope="col">Name</th><th scope="col">Detail</th></tr></thead>
+                  <tbody>
+                    <tr><td>Count</td><td>Sets <code>max</code> and <code>value</code> on the <code>.progress__bar</code> in <code>.checklist__bar</code> and writes “2 / 5” in its <code>.progress__value</code>. At the end the bar turns to the success tone and the text reads “Complete”, or the text in <code>data-checklist-complete</code>.</td></tr>
+                    <tr><td><code>data-checklist-next</code></td><td>A button that scrolls to the first step not yet done and puts focus on its checkbox. It’s hidden once every step is done.</td></tr>
+                    <tr><td><code>data-checklist-show-done</code></td><td>A toggle button. Its <code>aria-pressed</code> unfolds the done steps. It’s hidden until a step is done.</td></tr>
+                    <tr><td><code>data-checklist-save="key"</code></td><td>On <code>.checklist</code>. Remembers the ticks in this browser under that key. Give each checkbox a <code>value</code>, so the right steps stay ticked when you edit the list.</td></tr>
+                    <tr><td><code>jewel:checklistchange</code></td><td>Fires on <code>.checklist</code> when a step is ticked or cleared. <code>detail</code> is <code>{ done, total, complete, input, step }</code>.</td></tr>
+                    <tr><td><code>el.jewelChecklist</code></td><td><code>.refresh()</code> after you add or remove steps, <code>.next()</code>, <code>.reset()</code> to clear every tick, and <code>.done</code> and <code>.total</code>.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="panel panel--pad grid" id="usage">
+          <header class="section-head"><p class="label">03 — Usage</p></header>
+          <div class="span-12 spec-body">
+            <div class="spec-guide">
+              <div class="spec-guide__col">
+                <h3>Use it for</h3>
+                <ul class="spec-list">
+                  <li>Things people work through over minutes or days: setting up, a recipe, a walkthrough, a packing list.</li>
+                  <li>Steps that need a line or two of detail while you do them and none once they’re done.</li>
+                  <li>Start each title with what to do: “Turn on HTTPS”.</li>
+                </ul>
+              </div>
+              <div class="spec-guide__col spec-guide__col--avoid">
+                <h3>Avoid</h3>
+                <ul class="spec-list">
+                  <li>Settings and form choices. Use plain <a href="choice.html">checkboxes</a> in a form.</li>
+                  <li>Showing how far a task has got on its own. That’s <a href="progress.html">progress</a>.</li>
+                  <li>Text people only read. Use an <a href="accordion.html">accordion</a> or an ordinary list.</li>
+                  <li>More than one “Next step” button for the same list.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="panel panel--pad grid" id="accessibility">
+          <header class="section-head"><p class="label">04 — Accessibility</p></header>
+          <div class="span-12 spec-body">
+            <div class="spec-block">
+              <h3>Notes</h3>
+              <ul class="spec-list">
+                <li>Every step is a native checkbox whose label is the whole title row, so it’s at least 56px tall, Tab reaches it and Space ticks it.</li>
+                <li>Done is the checked box as well as the quieter title. The current step is an accent edge as well as being the first unticked box. Neither relies on color alone.</li>
+                <li>The count is a native <code>&lt;progress&gt;</code> with a <code>&lt;label&gt;</code>; the script also sets <code>aria-valuetext</code> (“2 of 5”).</li>
+                <li>A done step’s detail is hidden from everyone, screen readers included, until “Show done” is pressed. The button says which with <code>aria-pressed</code>.</li>
+                <li>“Next step” moves focus to the checkbox it scrolls to. The scroll is instant for people who prefer reduced motion.</li>
+                <li>Use <code>&lt;ol&gt;</code> when the order matters, so the sequence is in the markup and not only in the numbers.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel panel--pad grid" id="without-js">
+          <header class="section-head"><p class="label">05 — Without Jewel’s JS</p></header>
+          <div class="span-12 spec-body">
+            <div class="spec-block">
+              <h3>What the script does</h3>
+              <p>Less than usual. The CSS works out the done steps and the current step from the checkboxes themselves, so a framework only has to render them checked or not. Leave out <code>checklist.js</code> and <code>data-component</code>, and set the rest yourself.</p>
+              <div class="table-wrap">
+                <table class="table table--compact">
+                  <thead><tr><th scope="col">State</th><th scope="col">Set this</th><th scope="col">Notes</th></tr></thead>
+                  <tbody>
+                    <tr><td>Done step</td><td><code>checked</code> on the step’s <code>input</code></td><td>CSS mutes the title and folds <code>.checklist__body</code>. There’s no class to add.</td></tr>
+                    <tr><td>Current step</td><td>Nothing</td><td>In an <code>ol.checklist__list</code>, CSS marks the first step whose box isn’t checked.</td></tr>
+                    <tr><td>Count</td><td><code>max</code> and <code>value</code> on <code>progress.progress__bar</code>, and “2 / 5” in <code>.progress__value</code></td><td>Add <code>aria-valuetext="2 of 5"</code> to the bar.</td></tr>
+                    <tr><td>Complete</td><td><code>.progress--success</code> on <code>.progress</code>, “Complete” in <code>.progress__value</code>, <code>hidden</code> on the “Next step” button</td><td>The word carries the meaning; the tone backs it up.</td></tr>
+                    <tr><td>Done steps shown</td><td><code>aria-pressed="true"</code> on <code>[data-checklist-show-done]</code>, or <code>.checklist--open</code> on <code>.checklist</code></td><td>Hide the button while nothing is done.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="spec-block">
+              <h3>Events and keyboard</h3>
+              <ul class="spec-list">
+                <li>Listen for the checkboxes’ own <code>change</code> event; the keyboard is the browser’s.</li>
+                <li>“Next step”: scroll the first unchecked step into view and call <code>focus({ preventScroll: true })</code> on its checkbox. Steps have a <code>scroll-margin-top</code> that clears the sticky header.</li>
+                <li>If you save the ticks, key them by something that survives an edit to the list, not by position.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <nav class="spec-pager panel panel--pad" aria-label="Previous and next"></nav>
+
+        <footer class="panel panel--pad site-footer">
+          <span class="caption">© 2026 Jewel Design System. Built with Jewel.</span>
+          <a class="caption" href="#main">Back to top</a>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+</body>
+</html>

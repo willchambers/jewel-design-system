@@ -9,7 +9,7 @@ A dark, editorial design system for websites and web apps, made from plain HTML,
 ## What you get
 
 - **A look, ready to use.** Glass panels float over the lava lamp animation, a slowly moving jewel-tone gradient. The type is Inter, with clear sizes and thin rules.
-- **38 components, 88 icons and 5 patterns.** Navigation, forms, tabs, menus, dialogs, tables, charts, status, tooltips, loading states, a chat shell and more, each one a class name you add to normal HTML.
+- **41 components, 88 icons and 5 patterns.** Navigation, forms, tabs, menus, dialogs, tables, charts, status, tooltips, loading states, a chat shell and more, each one a class name you add to normal HTML.
 - **Accessibility built in.** Every color pair is checked for contrast. Everything works with a keyboard and respects "reduce motion".
 - **No tooling.** It's plain files. It even works when you open the page straight from a folder on your computer.
 - **Easy to change.** Colors, spacing, corners and motion are all *tokens* (named settings) that you can override in one place. A compact density and warm or cool background palettes are one attribute away.
@@ -118,6 +118,7 @@ A *component* is a ready-made piece of interface. You use one by adding its clas
 | Badge | A status or count, often over a photo | `.badge`, `data-place` |  | [page](https://willchambers.github.io/jewel-design-system/components/badge.html) |
 | Header | The sticky bar with links, search or a menu | `.site-header`, `.nav`, `.nav__menu`, `.nav--drawer` | `sheet.js`, `side-nav.js` (phone menu) | [page](https://willchambers.github.io/jewel-design-system/components/header.html) |
 | Side nav | Grouped page links: a column on wide screens, a drawer on phones | `.side-nav`, `.with-side-nav` | `side-nav.js`, `sheet.js` | [page](https://willchambers.github.io/jewel-design-system/components/side-nav.html) |
+| Bottom nav | An app's main destinations, along the bottom edge of a phone | `.bottom-nav`, `.bottom-nav--phone`, `.has-bottom-nav` |  | [page](https://willchambers.github.io/jewel-design-system/components/bottom-nav.html) |
 | Breadcrumbs | Where this page sits | `.breadcrumbs` |  | [page](https://willchambers.github.io/jewel-design-system/components/breadcrumbs.html) |
 | Tabs | Switch between views in place | `.tabs` | `tabs.js` | [page](https://willchambers.github.io/jewel-design-system/components/tabs.html) |
 | Footer | Small print at the foot of the page | `.site-footer` |  | [page](https://willchambers.github.io/jewel-design-system/components/footer.html) |
@@ -125,6 +126,7 @@ A *component* is a ready-made piece of interface. You use one by adding its clas
 | Dropdown | A short menu of actions or choices | `.dropdown` | `dropdown.js` | [page](https://willchambers.github.io/jewel-design-system/components/dropdown.html) |
 | Sheet | Tearsheet, modal, or a drawer from either side | `.sheet--bottom`, `.sheet--center`, `.sheet--start`, `.sheet--end` | `sheet.js` | [page](https://willchambers.github.io/jewel-design-system/components/sheet.html) |
 | Lightbox | Full-screen photo viewer | `data-component="lightbox"` | `lightbox.js` | [page](https://willchambers.github.io/jewel-design-system/components/lightbox.html) |
+| Zoom | One map, plan or diagram to drag, pinch and zoom | `.zoom`, `.zoom--fill` | `zoom.js` | [page](https://willchambers.github.io/jewel-design-system/components/zoom.html) |
 | Text field | Inputs, text areas and selects with labels and errors | `.field`, `.input`, `.select` | `form.js` | [page](https://willchambers.github.io/jewel-design-system/components/text-field.html) |
 | Checkbox, radio, switch | Choices | `.choice` |  | [page](https://willchambers.github.io/jewel-design-system/components/choice.html) |
 | Tag input | Type words to make tags | `.tag-input` | `form.js`, `tag-input.js` | [page](https://willchambers.github.io/jewel-design-system/components/tag-input.html) |
@@ -134,6 +136,7 @@ A *component* is a ready-made piece of interface. You use one by adding its clas
 | Filter | Tag buttons that show and hide items | `.filter`, `.filter--scroll` | `filter.js` | [page](https://willchambers.github.io/jewel-design-system/components/filter.html) |
 | Notice | Info, update, status and error messages | `.notice`, `.notice--accent`, `.notice--success`, `.notice--warning`, `.notice--info`, `.notice--error` |  | [page](https://willchambers.github.io/jewel-design-system/components/notice.html) |
 | Progress | How far along a task is | `.progress` |  | [page](https://willchambers.github.io/jewel-design-system/components/progress.html) |
+| Checklist | Steps to tick off, with a count | `.checklist`, `.checklist--open` | `checklist.js` (optional) | [page](https://willchambers.github.io/jewel-design-system/components/checklist.html) |
 | Empty state | What to show when there's nothing yet | `.empty-state` |  | [page](https://willchambers.github.io/jewel-design-system/components/empty-state.html) |
 | Figure | An image with a caption | `.figure`, `.figure__media` |  | [page](https://willchambers.github.io/jewel-design-system/components/figure.html) |
 | Video | A looping clip with play and pause | `.figure.video` | `video.js` | [page](https://willchambers.github.io/jewel-design-system/components/video.html) |

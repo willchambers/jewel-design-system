@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bottom nav · Jewel Design System</title>
+  <meta name="description" content="An app’s three to five main destinations, in a glass bar fixed to the bottom edge of a phone, inside thumb reach.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+
+  <link rel="stylesheet" href="../css/jewel.css">
+  <!-- Specimen-only styles: not part of the system. -->
+  <link rel="stylesheet" href="../specimen/specimen.css">
+
+  <script src="../js/jewel.js" defer></script>
+  <script src="../js/components/sheet.js" defer></script>
+  <script src="../js/components/side-nav.js" defer></script>
+  <script src="../js/components/code.js" defer></script>
+  <script src="../specimen/specimen.js" defer></script>
+</head>
+<body data-page="components/bottom-nav" class="has-bottom-nav">
+  <a class="spec-skip" href="#main">Skip to content</a>
+  <div class="jewel-bg" aria-hidden="true"></div>
+  <div class="jewel-cap" aria-hidden="true"></div>
+  <div class="page">
+    <header class="site-header">
+      <div class="panel site-header__inner">
+        <a class="wordmark link-quiet" href="../index.html">Jewel</a>
+        <nav class="nav" aria-label="Primary">
+          <span class="nav__links">
+            <a href="../foundations/index.html">Foundations</a>
+            <a href="../components/index.html" aria-current="page">Components</a>
+            <a href="../patterns/index.html">Patterns</a>
+          </span>
+          <button class="btn btn--ghost btn--icon nav__menu" type="button" data-sheet-open="site-nav" aria-label="Menu" aria-controls="site-nav">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <div class="with-side-nav spec-layout">
+      <!-- The side nav is filled in by specimen/specimen.js from one list. -->
+      <aside class="with-side-nav__aside panel"></aside>
+
+      <main class="panel-stack" id="main" tabindex="-1">
+        <section class="panel panel--pad spec-head">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <ol class="breadcrumbs__list"><li><a href="../index.html">Jewel</a></li><li><a href="../components/index.html">Components</a></li><li><span aria-current="page">Bottom nav</span></li></ol>
+          </nav>
+          <h1>Bottom nav</h1>
+          <p class="lede">An app’s three to five main destinations, in a glass bar fixed to the bottom edge of a phone, inside thumb reach.</p>
+          <dl class="spec-files"><div><dt>CSS</dt><dd><code>css/components/bottom-nav.css</code></dd></div></dl>
+        </section>
+        <section class="panel panel--pad grid" id="examples">
+          <header class="section-head"><p class="label">01 — Examples</p></header>
+          <div class="span-12 spec-body">
+            <div class="spec-block">
+              <h3>Icons and labels</h3>
+              <p>Shown here in place. In a page it’s fixed to the bottom edge, clear of the iPhone home indicator. On a phone this page has a real one: the sections of this specimen. The open destination has <code>aria-current="page"</code>: it’s filled, with a 2px accent rule along its top edge.</p>
+              <div class="spec-example spec-example--bare">
+                <nav class="bottom-nav" aria-label="Primary">
+                  <a class="bottom-nav__item" href="#examples" aria-current="page">
+                    <svg class="icon icon--md" aria-hidden="true"><use href="../media/icons.svg#home"></use></svg>
+                    <span class="bottom-nav__label">Home</span>
+                  </a>
+                  <a class="bottom-nav__item" href="#examples">
+                    <svg class="icon icon--md" aria-hidden="true"><use href="../media/icons.svg#search"></use></svg>
+                    <span class="bottom-nav__label">Search</span>
+                  </a>
+                  <a class="bottom-nav__item" href="#examples">
+                    <svg class="icon icon--md" aria-hidden="true"><use href="../media/icons.svg#bookmark"></use></svg>
+                    <span class="bottom-nav__label">Saved</span>
+                  </a>
+                  <a class="bottom-nav__item" href="#examples">
+                    <svg class="icon icon--md" aria-hidden="true"><use href="../media/icons.svg#user"></use></svg>
+                    <span class="bottom-nav__label">You</span>
+                  </a>
+                </nav>
+              </div>
+            </div>
+            <div class="spec-block">
+              <h3>Labels only</h3>
+              <p>The icon is optional; the label isn’t. Items share the width equally, so keep each label to one short word. A longer one is cut off with an ellipsis.</p>
+              <div class="spec-example spec-example--bare">
+                <nav class="bottom-nav" aria-label="Trip">
+                  <a class="bottom-nav__item" href="#examples"><span class="bottom-nav__label">Plan</span></a>
+                  <a class="bottom-nav__item" href="#examples" aria-current="page"><span class="bottom-nav__label">Days</span></a>
+                  <a class="bottom-nav__item" href="#examples"><span class="bottom-nav__label">Map</span></a>
+                  <a class="bottom-nav__item" href="#examples"><span class="bottom-nav__label">Kit</span></a>
+                  <a class="bottom-nav__item" href="#examples"><span class="bottom-nav__label">Notes</span></a>
+                </nav>
+              </div>
+            </div>
+            <div class="spec-block">
+              <h3>Three, with one switched off</h3>
+              <p>A destination that isn’t ready takes <code>aria-disabled="true"</code>. It fades and can’t be pressed.</p>
+              <div class="spec-example spec-example--bare">
+                <nav class="bottom-nav" aria-label="Library">
+                  <a class="bottom-nav__item" href="#examples" aria-current="page">
+                    <svg class="icon icon--md" aria-hidden="true"><use href="../media/icons.svg#image"></use></svg>
+                    <span class="bottom-nav__label">Photos</span>
+                  </a>
+                  <a class="bottom-nav__item" href="#examples">
+                    <svg class="icon icon--md" aria-hidden="true"><use href="../media/icons.svg#folder"></use></svg>
+                    <span class="bottom-nav__label">Albums</span>
+                  </a>
+                  <a class="bottom-nav__item" aria-disabled="true">
+                    <svg class="icon icon--md" aria-hidden="true"><use href="../media/icons.svg#share"></use></svg>
+                    <span class="bottom-nav__label">Shared</span>
+                  </a>
+                </nav>
+              </div>
+            </div>
+            <div class="spec-block">
+              <h3>In a page</h3>
+              <p>Put the bar last in <code>&lt;body&gt;</code> and <code>.has-bottom-nav</code> on <code>&lt;body&gt;</code>, so the end of the page and a <a href="fab.html">floating action button</a> stay clear of it. <code>.bottom-nav--phone</code> hides the bar from 48rem up, where the <a href="header.html">header</a> shows its links. The viewport needs <code>viewport-fit=cover</code> for the safe-area padding.</p>
+              <div class="spec-example spec-example--bare" data-code="none">
+                <figure class="code" data-component="code">
+                  <figcaption class="code__head"><span class="code__lang">HTML</span><button class="code__copy" type="button">Copy</button></figcaption>
+                  <pre class="code__body" tabindex="0"><code>&lt;body class="has-bottom-nav"&gt;
+  …
+  &lt;nav class="bottom-nav bottom-nav--phone" aria-label="Primary"&gt;
+    &lt;a class="bottom-nav__item" href="/" aria-current="page"&gt;
+      &lt;svg class="icon icon--md" aria-hidden="true"&gt;&lt;use href="media/icons.svg#home"&gt;&lt;/use&gt;&lt;/svg&gt;
+      &lt;span class="bottom-nav__label"&gt;Home&lt;/span&gt;
+    &lt;/a&gt;
+    &lt;a class="bottom-nav__item" href="/search/"&gt;…&lt;/a&gt;
+    &lt;a class="bottom-nav__item" href="/saved/"&gt;…&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/body&gt;</code></pre>
+                </figure>
+              </div>
+            </div>
+            <div class="spec-block">
+              <h3>Options</h3>
+              <div class="table-wrap">
+                <table class="table table--compact">
+                  <thead><tr><th scope="col">Name</th><th scope="col">Detail</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>.has-bottom-nav</code></td><td>On <code>&lt;body&gt;</code>. Adds room at the end of the page for the bar and lifts <code>.fab</code> above it.</td></tr>
+                    <tr><td><code>.bottom-nav--phone</code></td><td>Hides the bar from <code>--bp-md</code> (48rem) up and gives the page its bottom edge back.</td></tr>
+                    <tr><td><code>--bottom-nav-h</code></td><td>The height of an item. <code>--control-h-lg</code> (56px) by default. Set it on <code>&lt;body&gt;</code> so the page’s spacing follows.</td></tr>
+                    <tr><td><code>--bottom-nav-max-w</code></td><td>On screens wider than this (40rem) the bar sits centered, with a hairline down each side.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="panel panel--pad grid" id="usage">
+          <header class="section-head"><p class="label">02 — Usage</p></header>
+          <div class="span-12 spec-body">
+            <div class="spec-guide">
+              <div class="spec-guide__col">
+                <h3>Use it for</h3>
+                <ul class="spec-list">
+                  <li>The three to five places a phone app is made of, when people move between them all the time.</li>
+                  <li>Screens used one-handed, where the header is out of reach.</li>
+                  <li>Places of equal weight. Each one opens its own screen.</li>
+                </ul>
+              </div>
+              <div class="spec-guide__col spec-guide__col--avoid">
+                <h3>Avoid</h3>
+                <ul class="spec-list">
+                  <li>Two destinations, or more than five. Use the <a href="header.html">header</a> links, or the <a href="side-nav.html">side nav</a> in a drawer.</li>
+                  <li>Actions such as post, add or share. That’s the <a href="fab.html">floating action button</a>.</li>
+                  <li>Views of one thing in one screen. Those are <a href="tabs.html">tabs</a>.</li>
+                  <li>Labels of more than one short word, or icons with no label.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="panel panel--pad grid" id="accessibility">
+          <header class="section-head"><p class="label">03 — Accessibility</p></header>
+          <div class="span-12 spec-body">
+            <div class="spec-block">
+              <h3>Notes</h3>
+              <ul class="spec-list">
+                <li>It’s a <code>&lt;nav&gt;</code> of ordinary links, so give it an <code>aria-label</code> that tells it apart from the header’s nav, and mark the open destination with <code>aria-current="page"</code>.</li>
+                <li>The current item is shown by its fill and its accent rule, not by color alone.</li>
+                <li>Each item is at least 56px tall and a fifth of the screen wide, well over the 44px minimum.</li>
+                <li>Icons are decoration next to the label: give them <code>aria-hidden="true"</code>.</li>
+                <li>The bar comes last in the page, so keyboard users reach it after the content. Keep a skip link, and keep the same destinations in the header or its drawer on wide screens if you hide the bar there.</li>
+                <li>The focus ring is drawn inside each item, so the edge of the screen doesn’t clip it.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <section class="panel panel--pad grid" id="single-page">
+          <header class="section-head"><p class="label">04 — In a single-page app</p></header>
+          <div class="span-12 spec-body">
+            <div class="spec-block">
+              <h3>No script to replace</h3>
+              <p>The bottom nav has no script of its own: the CSS reads only <code>aria-current</code>. When your router or framework changes the screen, move the attribute to the item that’s now open.</p>
+              <div class="table-wrap">
+                <table class="table table--compact">
+                  <thead><tr><th scope="col">State</th><th scope="col">Set this</th><th scope="col">Notes</th></tr></thead>
+                  <tbody>
+                    <tr><td>Open destination</td><td><code>aria-current="page"</code> on its <code>a.bottom-nav__item</code></td><td>Take it off the others. Only one item has it.</td></tr>
+                    <tr><td>Views inside one page</td><td><code>&lt;button class="bottom-nav__item" type="button"&gt;</code> with <code>aria-current="true"</code></td><td>When pressing an item swaps a view in place and the address doesn’t change.</td></tr>
+                    <tr><td>Not available</td><td><code>aria-disabled="true"</code> on a link, or <code>disabled</code> on a button</td><td>Leave the <code>href</code> off a link that’s switched off.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <nav class="spec-pager panel panel--pad" aria-label="Previous and next"></nav>
+
+        <footer class="panel panel--pad site-footer">
+          <span class="caption">© 2026 Jewel Design System. Built with Jewel.</span>
+          <a class="caption" href="#main">Back to top</a>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- The real one: the specimen's sections, on phones only. -->
+  <nav class="bottom-nav bottom-nav--phone" aria-label="Specimen sections">
+    <a class="bottom-nav__item" href="../foundations/index.html">
+      <svg class="icon icon--md" aria-hidden="true"><use href="../media/icons.svg#sliders-horizontal"></use></svg>
+      <span class="bottom-nav__label">Foundations</span>
+    </a>
+    <a class="bottom-nav__item" href="../components/index.html" aria-current="page">
+      <svg class="icon icon--md" aria-hidden="true"><use href="../media/icons.svg#boxes"></use></svg>
+      <span class="bottom-nav__label">Components</span>
+    </a>
+    <a class="bottom-nav__item" href="../patterns/index.html">
+      <svg class="icon icon--md" aria-hidden="true"><use href="../media/icons.svg#layout-grid"></use></svg>
+      <span class="bottom-nav__label">Patterns</span>
+    </a>
+  </nav>
+</body>
+</html>

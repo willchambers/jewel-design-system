@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Zoom · Jewel Design System</title>
+  <meta name="description" content="A stage for one image or drawing that people need to read up close: drag to move it; pinch, double tap, scroll or press a button to zoom.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+
+  <link rel="stylesheet" href="../css/jewel.css">
+  <!-- Specimen-only styles: not part of the system. -->
+  <link rel="stylesheet" href="../specimen/specimen.css">
+
+  <script src="../js/jewel.js" defer></script>
+  <script src="../js/components/sheet.js" defer></script>
+  <script src="../js/components/side-nav.js" defer></script>
+  <script src="../js/components/code.js" defer></script>
+  <script src="../js/components/zoom.js" defer></script>
+  <script src="../specimen/specimen.js" defer></script>
+</head>
+<body data-page="components/zoom">
+  <a class="spec-skip" href="#main">Skip to content</a>
+  <div class="jewel-bg" aria-hidden="true"></div>
+  <div class="jewel-cap" aria-hidden="true"></div>
+  <div class="page">
+    <header class="site-header">
+      <div class="panel site-header__inner">
+        <a class="wordmark link-quiet" href="../index.html">Jewel</a>
+        <nav class="nav" aria-label="Primary">
+          <span class="nav__links">
+            <a href="../foundations/index.html">Foundations</a>
+            <a href="../components/index.html" aria-current="page">Components</a>
+            <a href="../patterns/index.html">Patterns</a>
+          </span>
+          <button class="btn btn--ghost btn--icon nav__menu" type="button" data-sheet-open="site-nav" aria-label="Menu" aria-controls="site-nav">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <div class="with-side-nav spec-layout">
+      <!-- The side nav is filled in by specimen/specimen.js from one list. -->
+      <aside class="with-side-nav__aside panel"></aside>
+
+      <main class="panel-stack" id="main" tabindex="-1">
+        <section class="panel panel--pad spec-head">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <ol class="breadcrumbs__list"><li><a href="../index.html">Jewel</a></li><li><a href="../components/index.html">Components</a></li><li><span aria-current="page">Zoom</span></li></ol>
+          </nav>
+          <h1>Zoom</h1>
+          <p class="lede">A stage for one image or drawing that people need to read up close: drag to move it; pinch, double tap, scroll or press a button to zoom.</p>
+          <dl class="spec-files"><div><dt>CSS</dt><dd><code>css/components/zoom.css</code></dd></div><div><dt>JS</dt><dd><code>js/components/zoom.js</code></dd></div></dl>
+        </section>
+        <section class="panel panel--pad grid" id="examples">
+          <header class="section-head"><p class="label">01 — Examples</p></header>
+          <div class="span-12 spec-body">
+            <div class="spec-block">
+              <h3>A drawing</h3>
+              <p>An inline <code>&lt;svg&gt;</code> with a <code>viewBox</code>. It opens fitted to the stage. Double click or pinch to zoom in, then drag to move it; the small print stays sharp at every level. With a mouse, hold Ctrl or Cmd and scroll, so the page still scrolls past the stage.</p>
+              <div class="spec-example spec-example--tight">
+                <div class="zoom" data-component="zoom">
+                  <div class="zoom__stage" tabindex="0" role="group" aria-label="Floor plan. Arrow keys move it; plus and minus zoom.">
+                    <div class="zoom__canvas">
+                      <svg viewBox="0 0 960 640" role="img" aria-label="Ground floor: a hall, a kitchen, a store and the stairs along the top, and two studios below.">
+                        <g id="zoom-plan-art">
+                          <g style="fill: none; stroke: var(--field-border)" stroke-width="1.5">
+                            <rect x="20" y="20" width="920" height="600"/>
+                            <path d="M380 20v260M660 20v260M20 280h920M460 280v340M660 140h280"/>
+                            <path d="M700 140v140M740 140v140M780 140v140M820 140v140M860 140v140M900 140v140"/>
+                            <rect x="44" y="228" width="28" height="28"/>
+                            <rect x="404" y="44" width="120" height="44"/>
+                          </g>
+                          <g style="fill: var(--text-default)" font-size="22" font-weight="600" letter-spacing="2">
+                            <text x="44" y="68">HALL</text>
+                            <text x="404" y="130">KITCHEN</text>
+                            <text x="684" y="68">STORE</text>
+                            <text x="684" y="196" style="fill: var(--text-muted)">STAIRS</text>
+                            <text x="44" y="328">STUDIO A</text>
+                            <text x="484" y="328">STUDIO B</text>
+                          </g>
+                          <g style="fill: var(--text-muted)" font-size="11">
+                            <text x="44" y="90">Coats, post and deliveries</text>
+                            <text x="80" y="246">Fuse box</text>
+                            <text x="412" y="70">Sink and worktop</text>
+                            <text x="404" y="150">Seats eight</text>
+                            <text x="684" y="90">Paper, frames, chemistry</text>
+                            <text x="44" y="350">North light. 7.2 × 5.4 m</text>
+                            <text x="44" y="596">Copy stand and flat files along this wall</text>
+                            <text x="484" y="350">Blackout blinds. 7.8 × 5.4 m</text>
+                            <text x="484" y="596">Backdrop rail, 3 m</text>
+                          </g>
+                          <g style="fill: var(--text-accent)" font-size="11">
+                            <rect x="906" y="582" width="12" height="12" transform="rotate(45 912 588)"/>
+                            <text x="842" y="592">Fire exit</text>
+                          </g>
+                        </g>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="zoom__bar">
+                    <button class="btn btn--ghost btn--icon" type="button" data-zoom="out" aria-label="Zoom out">
+                      <svg class="icon" aria-hidden="true"><use href="../media/icons.svg#zoom-out"></use></svg>
+                    </button>
+                    <button class="btn btn--ghost btn--icon" type="button" data-zoom="in" aria-label="Zoom in">
+                      <svg class="icon" aria-hidden="true"><use href="../media/icons.svg#zoom-in"></use></svg>
+                    </button>
+                    <button class="btn btn--ghost" type="button" data-zoom="fit">Fit</button>
+                    <span class="zoom__level label">100%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="spec-block">
+              <h3>An image</h3>
+              <p>One <code>&lt;img&gt;</code>. <code>--zoom-ratio</code> sets the shape of the stage, and <code>data-zoom-max</code> the limit: here four times the fitted size instead of eight. The buttons are optional. Without them people still have the pointer and the keyboard.</p>
+              <div class="spec-example spec-example--tight">
+                <div class="zoom" data-component="zoom" data-zoom-max="4" style="--zoom-ratio: 16 / 9">
+                  <div class="zoom__stage" tabindex="0" role="group" aria-label="Mark study. Arrow keys move it; plus and minus zoom.">
+                    <div class="zoom__canvas">
+                      <img src="../media/art-b.svg" alt="A red circle on a pale ground">
+                    </div>
+                  </div>
+                  <div class="zoom__bar">
+                    <button class="btn btn--ghost btn--icon" type="button" data-zoom="out" aria-label="Zoom out">
+                      <svg class="icon" aria-hidden="true"><use href="../media/icons.svg#zoom-out"></use></svg>
+                    </button>
+                    <button class="btn btn--ghost btn--icon" type="button" data-zoom="in" aria-label="Zoom in">
+                      <svg class="icon" aria-hidden="true"><use href="../media/icons.svg#zoom-in"></use></svg>
+                    </button>
+                    <button class="btn btn--ghost" type="button" data-zoom="fit">Fit</button>
+                    <span class="zoom__level label">100%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="spec-block">
+              <h3>In a sheet</h3>
+              <p>On a phone the stage wants the whole screen. Put a <code>.zoom--fill</code> viewer in a <a href="sheet.html">sheet</a>: the sheet opens at full height, the stage runs edge to edge and the buttons sit at the bottom, under the thumb. Here a plain scroll zooms, because there’s nothing behind the stage to scroll.</p>
+              <div class="spec-example" data-code="none">
+                <div class="spec-row">
+                  <button class="btn btn--ghost" type="button" data-sheet-open="zoom-sheet" aria-haspopup="dialog">Open the floor plan</button>
+                </div>
+              </div>
+              <div class="spec-example spec-example--bare" data-code="none">
+                <figure class="code code--tall" data-component="code">
+                  <figcaption class="code__head"><span class="code__lang">HTML</span><button class="code__copy" type="button">Copy</button></figcaption>
+                  <pre class="code__body" tabindex="0"><code>&lt;button class="btn btn--ghost" type="button" data-sheet-open="plan-sheet" aria-haspopup="dialog"&gt;Open the floor plan&lt;/button&gt;
+
+&lt;dialog class="sheet sheet--bottom" id="plan-sheet" data-component="sheet"
+        aria-labelledby="plan-sheet-title" style="--sheet-max-w: 64rem"&gt;
+  &lt;div class="sheet__panel panel panel--content"&gt;
+    &lt;header class="sheet__head"&gt;
+      &lt;div class="sheet__titles"&gt;
+        &lt;p class="sheet__eyebrow label"&gt;Floor plan&lt;/p&gt;
+        &lt;h2 class="sheet__title" id="plan-sheet-title"&gt;Ground floor&lt;/h2&gt;
+      &lt;/div&gt;
+      &lt;button class="btn btn--ghost btn--icon" type="button" data-sheet-close aria-label="Close"&gt;
+        &lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="media/icons.svg#x"&gt;&lt;/use&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/header&gt;
+    &lt;div class="sheet__body"&gt;
+      &lt;div class="zoom zoom--fill" data-component="zoom"&gt;
+        &lt;div class="zoom__stage" tabindex="0" role="group"
+             aria-label="Floor plan. Arrow keys move it; plus and minus zoom."&gt;
+          &lt;div class="zoom__canvas"&gt;
+            &lt;svg viewBox="0 0 960 640" role="img" aria-label="Ground floor: …"&gt;…&lt;/svg&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="zoom__bar"&gt;
+          &lt;button class="btn btn--ghost btn--icon" type="button" data-zoom="out" aria-label="Zoom out"&gt;
+            &lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="media/icons.svg#zoom-out"&gt;&lt;/use&gt;&lt;/svg&gt;
+          &lt;/button&gt;
+          &lt;button class="btn btn--ghost btn--icon" type="button" data-zoom="in" aria-label="Zoom in"&gt;
+            &lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="media/icons.svg#zoom-in"&gt;&lt;/use&gt;&lt;/svg&gt;
+          &lt;/button&gt;
+          &lt;button class="btn btn--ghost" type="button" data-zoom="fit"&gt;Fit&lt;/button&gt;
+          &lt;span class="zoom__level label"&gt;100%&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;</code></pre>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="panel panel--pad grid" id="behavior">
+          <header class="section-head"><p class="label">02 — Behavior</p></header>
+          <div class="span-12 spec-body">
+            <div class="spec-block">
+              <h3>Script</h3>
+              <div class="table-wrap">
+                <table class="table table--compact">
+                  <thead><tr><th scope="col">Name</th><th scope="col">Detail</th></tr></thead>
+                  <tbody>
+                    <tr><td>Pointer</td><td>Drag moves the picture once it’s zoomed in. Two fingers pinch. A double tap or double click zooms in on that spot, and at the limit goes back to fit.</td></tr>
+                    <tr><td>Wheel</td><td>Zooms with Ctrl or Cmd held, which is also what a trackpad pinch sends. In a <code>.zoom--fill</code> viewer a plain scroll zooms too.</td></tr>
+                    <tr><td>Keyboard</td><td>With the stage focused: + and − zoom, 0 fits, and the arrow keys move the picture while it’s zoomed in.</td></tr>
+                    <tr><td>Touch</td><td>While the picture is fitted, one finger still scrolls the page past the stage. Once it’s zoomed in, the stage takes every drag.</td></tr>
+                    <tr><td>Buttons</td><td><code>data-zoom="in"</code>, <code>"out"</code> and <code>"fit"</code>, anywhere inside <code>.zoom</code>. The script sets <code>aria-disabled</code> on the ones that can’t do anything and writes the level in <code>.zoom__level</code>.</td></tr>
+                    <tr><td>Size</td><td>It refits when the stage changes size, such as a sheet opening or a phone turning, and when its image loads. If it was zoomed in, the same spot stays in the middle.</td></tr>
+                    <tr><td><code>data-zoom-max</code></td><td>The limit, as a multiple of the fitted size. 8 by default.</td></tr>
+                    <tr><td><code>jewel:zoomchange</code></td><td>Fires on <code>.zoom</code> when the level changes. <code>detail</code> is <code>{ level }</code>, where 1 is fit.</td></tr>
+                    <tr><td><code>el.jewelZoom</code></td><td><code>.fit()</code>, <code>.zoom(factor)</code>, <code>.level</code>, and <code>.refresh()</code> after you swap the picture in the canvas.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="panel panel--pad grid" id="usage">
+          <header class="section-head"><p class="label">03 — Usage</p></header>
+          <div class="span-12 spec-body">
+            <div class="spec-guide">
+              <div class="spec-guide__col">
+                <h3>Use it for</h3>
+                <ul class="spec-list">
+                  <li>One picture with detail too small to read at the size it’s shown: a map, a floor plan, a diagram, a scan.</li>
+                  <li>Phones, where a wide drawing can’t be both whole and readable.</li>
+                  <li>SVG where you can. It stays sharp at every level.</li>
+                </ul>
+              </div>
+              <div class="spec-guide__col spec-guide__col--avoid">
+                <h3>Avoid</h3>
+                <ul class="spec-list">
+                  <li>A gallery of photos to step through. That’s the <a href="lightbox.html">lightbox</a>.</li>
+                  <li>Pictures that already read well at the size they’re shown. Use a <a href="figure.html">figure</a>.</li>
+                  <li>Links or buttons inside the picture. The stage takes the pointer, so nothing in the canvas can be pressed.</li>
+                  <li>Information that’s only in the picture. Say what matters in the text as well.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="panel panel--pad grid" id="accessibility">
+          <header class="section-head"><p class="label">04 — Accessibility</p></header>
+          <div class="span-12 spec-body">
+            <div class="spec-block">
+              <h3>Notes</h3>
+              <ul class="spec-list">
+                <li>Everything a drag or a pinch does can be done with the buttons or the keyboard: the stage takes focus (<code>tabindex="0"</code>) and has a visible focus ring.</li>
+                <li>Give the stage <code>role="group"</code> and an <code>aria-label</code> that names the picture and says which keys work.</li>
+                <li>Give an <code>&lt;img&gt;</code> real <code>alt</code> text, and an inline <code>&lt;svg&gt;</code> <code>role="img"</code> with an <code>aria-label</code>, or real <code>&lt;text&gt;</code> that a screen reader can read.</li>
+                <li>Buttons that can’t do anything, such as “Zoom out” at fit, take <code>aria-disabled="true"</code> and stay in the tab order, so focus is never lost.</li>
+                <li>While the picture is fitted, the arrow keys and one finger still scroll the page, so the stage is never a trap.</li>
+                <li>Zooming is instant. There’s no animation to reduce.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel panel--pad grid" id="without-js">
+          <header class="section-head"><p class="label">05 — Without Jewel’s JS</p></header>
+          <div class="span-12 spec-body">
+            <div class="spec-block">
+              <h3>What the script does</h3>
+              <p>The script measures the picture, sizes and places the canvas, and listens to the pointer, the wheel and the keys. Without <code>data-state</code> on <code>.zoom</code> the CSS shows the picture whole, fitted to the stage, so the page reads the same before a script runs. To drive it from a framework, leave out <code>zoom.js</code> and <code>data-component</code> and set these yourself.</p>
+              <div class="table-wrap">
+                <table class="table table--compact">
+                  <thead><tr><th scope="col">State</th><th scope="col">Set this</th><th scope="col">Notes</th></tr></thead>
+                  <tbody>
+                    <tr><td>Script in charge</td><td><code>data-state="fit"</code> or <code>data-state="zoomed"</code> on <code>.zoom</code></td><td>Either one hands the canvas over to you: it’s placed at the stage’s top left and its picture takes the canvas’s width.</td></tr>
+                    <tr><td>Level</td><td><code>style="width: …px"</code> on <code>.zoom__canvas</code></td><td>The picture’s own width times the scale. Setting the width, not a scale transform, is what keeps SVG sharp.</td></tr>
+                    <tr><td>Position</td><td><code>style="transform: translate(x, y)"</code> on <code>.zoom__canvas</code></td><td>Center a picture that’s smaller than the stage, and don’t let the edges of a larger one pass the stage’s.</td></tr>
+                    <tr><td>Zoomed in</td><td><code>data-state="zoomed"</code></td><td>The stage then takes every touch (<code>touch-action: none</code>) and shows the grab cursor.</td></tr>
+                    <tr><td>Dragging</td><td><code>.is-dragging</code> on <code>.zoom__stage</code></td><td>The grabbing cursor.</td></tr>
+                    <tr><td>Buttons and level</td><td><code>aria-disabled="true"</code> on a button at its limit; “250%” in <code>.zoom__level</code></td><td>100% is the fitted size.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="spec-block">
+              <h3>Events and keyboard</h3>
+              <ul class="spec-list">
+                <li>Use pointer events with <code>setPointerCapture</code>: one pointer drags, two pinch about the point halfway between them.</li>
+                <li>Zoom about the pointer, so the spot under it stays still. The buttons and keys zoom about the middle of the stage.</li>
+                <li>Listen for <code>wheel</code> with <code>{ passive: false }</code>, and only call <code>preventDefault()</code> when Ctrl or Cmd is held or the viewer fills a sheet.</li>
+                <li>On the stage: + and − zoom, 0 fits, and the arrow keys move the picture. Leave the arrow keys alone while it’s fitted.</li>
+                <li>Refit when the stage changes size (a <code>ResizeObserver</code>), which also covers a sheet that opens after the page loads.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <nav class="spec-pager panel panel--pad" aria-label="Previous and next"></nav>
+
+        <footer class="panel panel--pad site-footer">
+          <span class="caption">© 2026 Jewel Design System. Built with Jewel.</span>
+          <a class="caption" href="#main">Back to top</a>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="sheet sheet--bottom" id="zoom-sheet" data-component="sheet" aria-labelledby="zoom-sheet-title" style="--sheet-max-w: 64rem">
+    <div class="sheet__panel panel panel--content">
+      <header class="sheet__head">
+        <div class="sheet__titles"><p class="sheet__eyebrow label">Floor plan</p><h2 class="sheet__title" id="zoom-sheet-title">Ground floor</h2></div>
+        <button class="btn btn--ghost btn--icon" type="button" data-sheet-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </header>
+      <div class="sheet__body">
+        <div class="zoom zoom--fill" data-component="zoom">
+          <div class="zoom__stage" tabindex="0" role="group" aria-label="Floor plan. Arrow keys move it; plus and minus zoom.">
+            <div class="zoom__canvas">
+              <!-- The same drawing as the first example. -->
+              <svg viewBox="0 0 960 640" role="img" aria-label="Ground floor: a hall, a kitchen, a store and the stairs along the top, and two studios below."><use href="#zoom-plan-art"></use></svg>
+            </div>
+          </div>
+          <div class="zoom__bar">
+            <button class="btn btn--ghost btn--icon" type="button" data-zoom="out" aria-label="Zoom out">
+              <svg class="icon" aria-hidden="true"><use href="../media/icons.svg#zoom-out"></use></svg>
+            </button>
+            <button class="btn btn--ghost btn--icon" type="button" data-zoom="in" aria-label="Zoom in">
+              <svg class="icon" aria-hidden="true"><use href="../media/icons.svg#zoom-in"></use></svg>
+            </button>
+            <button class="btn btn--ghost" type="button" data-zoom="fit">Fit</button>
+            <span class="zoom__level label">100%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

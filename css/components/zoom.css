@@ -1,0 +1,124 @@
+/* Zoom — a stage that holds one image or inline SVG you can zoom into and
+   move around: a map, a floor plan, a diagram, a large photo. Behavior:
+   js/components/zoom.js (drag to move; pinch, double tap, Ctrl + scroll,
+   the keyboard or the buttons to zoom). The lightbox shows photos whole;
+   this is for the ones people need to read up close.
+
+   <div class="zoom" data-component="zoom">
+     <div class="zoom__stage" tabindex="0" role="group"
+          aria-label="Floor plan. Arrow keys move it; plus and minus zoom.">
+       <div class="zoom__canvas">
+         <img src="plan.webp" alt="Ground floor: hall, kitchen and two studios">
+       </div>
+     </div>
+     <div class="zoom__bar">
+       <button class="btn btn--ghost btn--icon" type="button" data-zoom="out" aria-label="Zoom out">
+         <svg class="icon" aria-hidden="true"><use href="media/icons.svg#zoom-out"></use></svg>
+       </button>
+       <button class="btn btn--ghost btn--icon" type="button" data-zoom="in" aria-label="Zoom in">
+         <svg class="icon" aria-hidden="true"><use href="media/icons.svg#zoom-in"></use></svg>
+       </button>
+       <button class="btn btn--ghost" type="button" data-zoom="fit">Fit</button>
+       <span class="zoom__level label">100%</span>
+     </div>
+   </div>
+
+   - The canvas holds one <img>, or one inline <svg> with a viewBox. What's
+     in it can't be clicked: the stage takes the pointer.
+   - Shape: the stage is 3 / 2; set style="--zoom-ratio: 16 / 9" for another.
+   - .zoom--fill fills its parent's height instead, for a sheet:
+       <dialog class="sheet sheet--bottom" …>
+         <div class="sheet__panel panel panel--content">
+           <header class="sheet__head">…</header>
+           <div class="sheet__body"><div class="zoom zoom--fill" data-component="zoom">…</div></div>
+         </div>
+       </dialog>
+     The sheet then opens at full height and its body loses its padding.
+   - Without the script the picture is shown whole, fitted to the stage. */
+
+.zoom {
+  --zoom-ratio: 3 / 2;
+
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  color: var(--text-default);
+}
+
+.zoom__stage {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--zoom-ratio);
+  background: var(--media-bg);
+  border-radius: var(--radius-1);
+  /* Fitted: a finger still scrolls the page past it. Pinches come to the stage. */
+  touch-action: pan-y;
+  cursor: zoom-in;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.zoom__stage:focus-visible { outline-offset: calc(-1 * var(--space-1)); }
+/* Zoomed in: the stage takes every drag. */
+.zoom[data-state="zoomed"] .zoom__stage { touch-action: none; cursor: grab; }
+.zoom[data-state="zoomed"] .zoom__stage.is-dragging { cursor: grabbing; }
+
+/* Before the script runs (or without it): the picture whole, centered. */
+.zoom__canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.zoom__canvas > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+}
+/* With the script: it sets the canvas's width (the zoom) and its transform
+   (the position), so SVG stays sharp at every level. */
+.zoom[data-state] .zoom__canvas {
+  inset: 0 auto auto 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.zoom[data-state] .zoom__canvas > * { height: auto; }
+
+/* ---- Controls ------------------------------------------------------------ */
+.zoom__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.zoom__level { margin-left: auto; font-variant-numeric: tabular-nums; }
+
+/* ---- Fill: as tall as its parent (a sheet) ------------------------------ */
+.zoom--fill {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  height: 100%;
+  min-height: 0;
+}
+.zoom--fill .zoom__stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  aspect-ratio: auto;
+  border-radius: var(--radius-0);
+  touch-action: none;             /* nothing behind it to scroll */
+}
+.zoom--fill .zoom__bar {
+  flex: none;
+  padding: var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+  border-top: var(--hairline) solid var(--panel-border);
+}
+/* The sheet around it: full height, and the stage runs edge to edge. */
+.sheet .sheet__body:has(> .zoom--fill) {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+.sheet--bottom:has(.zoom--fill) { height: calc(var(--sheet-vh) - var(--sheet-gap) - env(safe-area-inset-top, 0px)); }
+.sheet--center:has(.zoom--fill) .sheet__panel { height: calc(var(--sheet-vh) - 2 * var(--space-6)); }
